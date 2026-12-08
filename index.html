@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PokéCards TCG — Catálogo Elemental</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/temas.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="logo-box">
+        <span class="logo-marca">POKÉCARDS TCG</span>
+        <span class="logo-sub">Catálogo Elemental de Cartas Colecionáveis do Pokémon </span>
+      </a>
+
+      <button id="btn-menu-mobile" class="menu-toggle" aria-label="Abrir navegação">☰ Menu</button>
+
+      <nav aria-label="Navegação Principal">
+        <ul id="nav-links" class="nav-links">
+          <li><a href="index.html" class="active">Início</a></li>
+          <li><a href="pages/fogo.html">Fogo</a></li>
+          <li><a href="pages/agua.html">Água</a></li>
+          <li><a href="pages/planta.html">Planta</a></li>
+          <li><a href="pages/terra.html">Terra</a></li>
+          <li><a href="pages/eletrico.html">Elétrico</a></li>
+          <li><a href="equipe.html">Nossa Equipe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="banner-editorial">
+      <div class="container banner-grid">
+        <div class="banner-texto">
+          <span class="etiqueta">Projeto Integrador - ADS</span>
+          <h1>Catálogo Elemental de Cartas Colecionáveis do Pokémon</h1>
+          <p>
+            Aplicação web multipáginas conectada em tempo real à PokéAPI REST. Selecione um elemento para carregar
+            cartas com ilustrações oficiais, pontos de vida, tipos e medidas.
+          </p>
+          <div class="acoes-grupo">
+            <a href="pages/fogo.html" class="btn-solido">Explorar Decks</a>
+            <a href="equipe.html" class="btn-contorno">Conhecer Equipe</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container portal-layout">
+      <div>
+        <section class="bloco-caixa">
+          <div class="bloco-faixa-titulo">
+            <h2>Categorias Elementais Disponíveis</h2>
+            <span>5 tipos de elementos</span>
+          </div>
+          <div class="bloco-corpo">
+            <div class="grid-categorias">
+              <a href="pages/fogo.html" class="cat-item">
+                <div>
+                  <h3>🔥 Fogo</h3>
+                  <p>Endpoint <code>/tipo/fogo</code> com 6 cartas dinâmicas.</p>
+                </div>
+                <strong>Abrir deck →</strong>
+              </a>
+
+              <a href="pages/agua.html" class="cat-item">
+                <div>
+                  <h3>💧 Água</h3>
+                  <p>Endpoint <code>/tipo/agua</code> com 6 cartas dinâmicas.</p>
+                </div>
+                <strong>Abrir deck →</strong>
+              </a>
+
+              <a href="pages/planta.html" class="cat-item">
+                <div>
+                  <h3>🌿 Planta</h3>
+                  <p>Endpoint <code>/tipo/planta</code> com 6 cartas dinâmicas.</p>
+                </div>
+                <strong>Abrir deck →</strong>
+              </a>
+
+              <a href="pages/terra.html" class="cat-item">
+                <div>
+                  <h3>⛰️ Terra</h3>
+                  <p>Endpoint <code>/tipo/terra</code> com 6 cartas dinâmicas.</p>
+                </div>
+                <strong>Abrir deck →</strong>
+              </a>
+
+              <a href="pages/eletrico.html" class="cat-item">
+                <div>
+                  <h3>⚡ Elétrico</h3>
+                  <p>Endpoint <code>/tipo/eletrico</code> com 6 cartas dinâmicas.</p>
+                </div>
+                <strong>Abrir deck →</strong>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="bloco-caixa">
+          <div class="bloco-faixa-titulo">
+            <h2>Arquitetura e Tecnologias utilizadas para o desenvolvimento do site</h2>
+          </div>
+          <div class="bloco-corpo">
+            <p style="margin-bottom: 1rem;">
+              O portal consome a <strong>PokéAPI</strong> (serviço RESTful aberto em formato JSON, com CORS liberado e sem necessidade de chaves secretas) utilizando JavaScript:
+            </p>
+            <table class="tabela-simples">
+              <thead>
+                <tr>
+                  <th>Linguagem</th>
+                  <th>Implementação</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>HTML5 Semântico</strong></td>
+                  <td>Estruturação com header, nav, main, section, aside e article.</td>
+                </tr>
+                <tr>
+                  <td><strong>CSS3 Modular</strong></td>
+                  <td>Separação entre global.css, cards.css e temas.css.</td>
+                </tr>
+                <tr>
+                  <td><strong>JavaScript ES6</strong></td>
+                  <td>Requisições paralelas com fetch, async/await, Promise.all() e conversão de unidades.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <div class="sidebar-widget">
+          <div class="sidebar-titulo">Navegação Rápida</div>
+          <ul class="sidebar-lista">
+            <li><a href="pages/fogo.html"><span>Deck Fogo</span><span>→</span></a></li>
+            <li><a href="pages/agua.html"><span>Deck Água</span><span>→</span></a></li>
+            <li><a href="pages/planta.html"><span>Deck Planta</span><span>→</span></a></li>
+            <li><a href="pages/terra.html"><span>Deck Terra</span><span>→</span></a></li>
+            <li><a href="pages/eletrico.html"><span>Deck Elétrico</span><span>→</span></a></li>
+            <li><a href="equipe.html"><span>Equipe</span><span>→</span></a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-widget">
+          <div class="sidebar-titulo">Especificações da API</div>
+          <ul class="sidebar-lista">
+            <li><strong>Formato:</strong> JSON aberto</li>
+            <li><strong>CORS:</strong> Liberado no navegador</li>
+            <li><strong>Conversão:</strong> Altura ÷ 10 (m) | Peso ÷ 10 (kg)</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+      <footer class="footer-editorial">
+  <div class="container">
+    <p class="footer-linha-principal">2026 PokéCards TCG • Projeto desenvolvido para fins educacionais • Projeto Integrador</p>
+    <p class="footer-linha-secundaria">
+      Dados fornecidos pela <a href="https://pokeapi.co/" target="_blank" rel="noopener noreferrer">PokéAPI</a>. Pokémon e seus personagens são marcas de seus proprietários.
+    </p>
+      </div>
+  </div>
+</footer>
+
+  <script src="js/api.js"></script>
+</body>
+</html>

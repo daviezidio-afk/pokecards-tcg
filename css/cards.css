@@ -1,0 +1,107 @@
+/* css/cards.css — Carta Colecionável TCG Estilo Impresso / Ficha de Coleção */
+.tcg-card {
+  background-color: var(--papel-branco);
+  border: 2.5px solid var(--tinta);
+  border-radius: 12px;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: 5px 5px 0px var(--cor-tema);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tcg-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0px var(--tinta);
+}
+
+.tcg-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  border-bottom: 1.5px solid var(--tinta);
+  padding-bottom: 0.4rem;
+}
+
+.tcg-id {
+  font-weight: 800;
+  color: var(--tinta-suave);
+}
+
+.tcg-hp {
+  background-color: var(--cor-tema-clara);
+  border: 1px solid var(--tinta);
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.tcg-title h3 {
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  color: var(--tinta);
+}
+
+.tcg-artwork {
+  background-color: var(--cor-tema-clara);
+  border: 1.5px solid var(--tinta);
+  border-radius: 8px;
+  height: 185px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+}
+
+.tcg-artwork img {
+  max-height: 155px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.tcg-tipos {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  border: 1.5px solid var(--tinta);
+  color: #ffffff;
+  background-color: #3f3f46;
+}
+
+.tcg-medidas {
+  margin-top: auto;
+  border-top: 1.5px solid var(--tinta);
+  padding-top: 0.6rem;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  text-align: center;
+}
+
+.tcg-medidas small {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--tinta-suave);
+}
+
+.tcg-medidas strong {
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.sep-vertical {
+  width: 1.5px;
+  height: 26px;
+  background-color: var(--borda-sutil);
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deck Fogo — PokéCards TCG</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/cards.css">
+  <link rel="stylesheet" href="../css/temas.css">
+</head>
+<body class="tema-fogo">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../index.html" class="logo-box">
+        <span class="logo-marca">POKÉCARDS TCG</span>
+        <span class="logo-sub">Portal Elemental &amp; PokéAPI</span>
+      </a>
+      <button id="btn-menu-mobile" class="menu-toggle" aria-label="Abrir navegação">☰ Menu</button>
+      <nav aria-label="Navegação Principal">
+        <ul id="nav-links" class="nav-links">
+          <li><a href="../index.html">Início</a></li>
+          <li><a href="fogo.html" class="active">Fogo</a></li>
+          <li><a href="agua.html">Água</a></li>
+          <li><a href="planta.html">Planta</a></li>
+          <li><a href="terra.html">Terra</a></li>
+          <li><a href="eletrico.html">Elétrico</a></li>
+          <li><a href="../equipe.html">Nossa Equipe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="banner-editorial">
+      <div class="container banner-grid">
+        <div class="banner-texto">
+          <span class="etiqueta">Categoria Elemental • /Tipo/Fogo</span>
+          <h1>Deck Elemento Fogo</h1>
+          <p>
+            Espécies de alta energia ofensiva ligadas ao calor e às chamas. Eficazes contra Planta, Gelo, Inseto e Aço,
+            mas vulneráveis a Água, Terra e Pedra.
+          </p>
+        </div>
+        <div class="quadro-moldura">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png" alt="Charmander">
+          <span class="quadro-legenda">Representante • Charmander #004</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="deck-lista" class="secao-deck">
+      <div class="container">
+        <div class="deck-cabecalho">
+          <h2>Cartas Colecionáveis — Tipo Fogo</h2>
+          <span>Exibindo 6 registros via PokéAPI</span>
+        </div>
+        <div id="cards-container" class="cards-grid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-editorial">
+    <div class="container">
+      <div class="footer-base">
+        <span>2026 PokéCards TCG • Elemento Fogo</span>
+        <span>Dados: <a href="https://pokeapi.co/" target="_blank" rel="noopener noreferrer">PokéAPI</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/api.js"></script>
+  <script>carregarCardsPorTipo('fire', 'cards-container');</script>
+</body>
+</html>
