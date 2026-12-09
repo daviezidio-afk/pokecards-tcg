@@ -62,12 +62,11 @@ body {
   font-weight: 900;
   font-size: 1.05rem;
   letter-spacing: 0.5px;
-  background-color: var(--papel-fundo);
 }
 
 .logo-sub {
   font-size: 0.82rem;
-  color: var(--tinta-suave);
+  color: var(--papel-branco);
   display: block;
 }
 
@@ -558,3 +557,40 @@ main {
     grid-template-columns: 1fr;
   }
 }
+/* Fundo com banner atrás de todo o cabeçalho */
+header {
+  background-image: 
+    linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.78)),
+    url("../img/banner-header.jpg");
+  background-size: cover;
+  background-position: center 30%;
+  background-repeat: no-repeat;
+  color: #ffffff;
+  border-bottom: 3px solid #facc15;
+}
+
+/* Ajuste para o texto e a caixa tracejada do título aparecerem bem sobre o banner */
+header h1,
+header .logo,
+header p,
+header span {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+/* Ajuste dos links do menu (Início, Fogo, Água...) sobre o fundo */
+header nav a {
+  color: #f8fafc;
+  background-color: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 6px 14px;
+  transition: background-color 0.2s ease;
+}
+
+header nav a:hover,
+header nav a.ativo {
+  background-color: #facc15;
+  color: #0f172a;
+  font-weight: 700;
+}
+
