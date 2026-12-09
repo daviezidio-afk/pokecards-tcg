@@ -1,51 +1,50 @@
 /* css/cards.css — Carta Colecionável TCG Estilo Impresso / Ficha de Coleção */
-.tcg-card {
+.tcg-card,
+.carta {
   background-color: var(--papel-branco);
   border: 2.5px solid var(--tinta);
   border-radius: 12px;
   padding: 0.9rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.65rem;
   box-shadow: 5px 5px 0px var(--cor-tema);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.tcg-card:hover {
+.tcg-card:hover,
+.carta:hover {
   transform: translate(-3px, -3px);
   box-shadow: 8px 8px 0px var(--tinta);
 }
 
-.tcg-top-bar {
+.carta-topo {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.78rem;
+  gap: 0.5rem;
   border-bottom: 1.5px solid var(--tinta);
-  padding-bottom: 0.4rem;
+  padding-bottom: 0.45rem;
 }
 
-.tcg-id {
-  font-weight: 800;
-  color: var(--tinta-suave);
-}
-
-.tcg-hp {
-  background-color: var(--cor-tema-clara);
-  border: 1px solid var(--tinta);
-  padding: 0.1rem 0.45rem;
-  border-radius: 4px;
-  font-weight: 700;
-}
-
-.tcg-title h3 {
-  font-size: 1.15rem;
+.carta-nome {
+  font-size: 1.1rem;
   font-weight: 900;
   letter-spacing: 0.4px;
   color: var(--tinta);
 }
 
-.tcg-artwork {
+.carta-hp {
+  background-color: var(--cor-tema-clara);
+  border: 1.5px solid var(--tinta);
+  padding: 0.12rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.carta-imagem {
   background-color: var(--cor-tema-clara);
   border: 1.5px solid var(--tinta);
   border-radius: 8px;
@@ -56,13 +55,24 @@
   padding: 0.75rem;
 }
 
-.tcg-artwork img {
+.carta-imagem img {
   max-height: 155px;
   max-width: 100%;
   object-fit: contain;
 }
 
-.tcg-tipos {
+.carta-faixa {
+  background-color: var(--papel-cinza);
+  border: 1px solid var(--tinta);
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--tinta-suave);
+  text-align: center;
+}
+
+.carta-tipos {
   display: flex;
   gap: 0.45rem;
   flex-wrap: wrap;
@@ -75,33 +85,31 @@
   font-weight: 800;
   border: 1.5px solid var(--tinta);
   color: #ffffff;
-  background-color: #c7c7cb;
+  background-color: #52525b;
+  text-transform: uppercase;
 }
 
-.tcg-medidas {
+.carta-status {
   margin-top: auto;
   border-top: 1.5px solid var(--tinta);
   padding-top: 0.6rem;
   display: flex;
   justify-content: space-around;
   align-items: center;
-  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
-.tcg-medidas small {
-  display: block;
-  font-size: 0.68rem;
+.carta-status strong {
+  font-size: 0.98rem;
+  font-weight: 900;
+}
+
+.carta-rodape {
+  border-top: 1px dashed var(--borda-sutil);
+  padding-top: 0.4rem;
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--tinta-suave);
-}
-
-.tcg-medidas strong {
-  font-size: 0.95rem;
-  font-weight: 800;
-}
-
-.sep-vertical {
-  width: 1.5px;
-  height: 26px;
-  background-color: var(--borda-sutil);
+  text-align: right;
 }
