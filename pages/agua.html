@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../css/cards.css">
   <link rel="stylesheet" href="../css/temas.css">
 </head>
-<body class="tema-agua">
+<body class="tema-agua" data-tipo="water">
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="../index.html" class="logo-box">
@@ -54,7 +54,33 @@
           <h2>Cartas Colecionáveis — Tipo Água</h2>
           <span>Exibindo 6 registros via PokéAPI</span>
         </div>
-        <div id="cards-container" class="cards-grid" aria-live="polite"></div>
+
+        <div id="mensagem" class="estado-box" style="display: none;" role="status"></div>
+        <div id="cartas" class="cards-grid" aria-live="polite"></div>
+
+        <template id="modelo-carta">
+          <article class="carta tcg-card">
+            <header class="carta-topo">
+              <h3 class="carta-nome"></h3>
+              <span class="carta-hp">HP <strong class="valor-hp"></strong></span>
+            </header>
+
+            <figure class="carta-imagem">
+              <img src="" alt="" loading="lazy">
+            </figure>
+
+            <p class="carta-faixa"></p>
+
+            <div class="carta-tipos"></div>
+
+            <div class="carta-status">
+              <span>ATK: <strong class="valor-ataque"></strong></span>
+              <span>DEF: <strong class="valor-defesa"></strong></span>
+            </div>
+
+            <footer class="carta-rodape"></footer>
+          </article>
+        </template>
       </div>
     </section>
   </main>
@@ -69,6 +95,5 @@
   </footer>
 
   <script src="../js/api.js"></script>
-  <script>carregarCardsPorTipo('water', 'cards-container');</script>
 </body>
 </html>

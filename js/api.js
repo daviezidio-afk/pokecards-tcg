@@ -1,109 +1,161 @@
-// js/api.js — Consumo assíncrono da PokéAPI + Menu Responsivo
+// js/api.js — Menu Responsivo + Consumo da PokéAPI com Template
 
-document.addEventListener('DOMContentLoaded', () => {
-  const btnMenu = document.getElementById('btn-menu-mobile');
-  const navLinks = document.getElementById('nav-links');
+const URL_API = "https://pokeapi.co/api/v2";
+const QUANTIDADE_CARTAS = 6;
+
+const TIPOS_PT = {
+  fire: "Fogo",
+  water: "Água",
+  grass: "Planta",
+  ground: "Terra",
+  electric: "Elétrico",
+};
+
+// Menu Mobile (compatível com o seu global.css)
+document.addEventListener("DOMContentLoaded", () => {
+  const btnMenu = document.getElementById("btn-menu-mobile");
+  const navLinks = document.getElementById("nav-links");
 
   if (btnMenu && navLinks) {
-    btnMenu.addEventListener('click', () => {
-      navLinks.classList.toggle('aberto');
+    btnMenu.addEventListener("click", () => {
+      navLinks.classList.toggle("aberto");
     });
   }
 });
 
-async function carregarCardsPorTipo(tipo, idContainer) {
-  const container = document.getElementById(idContainer);
-  if (!container) return;
+const tipoDaPagina = document.body.dataset.tipo;
+const areaCartas = document.getElementById("cartas");
+const mensagem = document.getElementById("mensagem");
+const modeloCarta = document.getElementById("modelo-carta");
 
-  container.innerHTML = `
-    <div class="estado-box" role="status">
-      <div class="loader-quadrado"></div>
-      <p><strong>Buscando registros na PokéAPI...</strong></p>
-      <span>Aguardando resposta dos servidores</span>
-    </div>
-  `;
+async function buscarPokemons() {
+  mostrarCarregando();
 
   try {
-    const resTipo = await fetch(`https://pokeapi.co/api/v2/type/${tipo}`);
-    if (!resTipo.ok) {
-      throw new Error(`Erro HTTP ${resTipo.status}`);
+    const resposta = await fetch(URL_API + "/type/" + tipoDaPagina);
+
+    if (!resposta.ok) {
+      throw new Error("Não foi possível buscar esse tipo de Pokémon.");
     }
 
-    const dadosTipo = await resTipo.json();
-    const seisPrimeiros = dadosTipo.pokemon.slice(0, 6);
+    const dados = await resposta.json();
+    const listaPokemons = dados.pokemon.slice(0, QUANTIDADE_CARTAS);
 
-    const promessas = seisPrimeiros.map(async (item) => {
-      const resDetalhes = await fetch(item.pokemon.url);
-      if (!resDetalhes.ok) {
-        throw new Error(`Erro ao carregar ${item.pokemon.name}`);
-      }
-      return await resDetalhes.json();
+    const respostas = await Promise.all(
+      listaPokemons.map(function (item) {
+        return fetch(item.pokemon.url);
+      })
+    );
+
+    const pokemons = await Promise.all(
+      respostas.map(function (respostaPokemon) {
+        if (!respostaPokemon.ok) {
+          throw new Error("Não foi possível carregar um Pokémon.");
+        }
+        return respostaPokemon.json();
+      })
+    );
+
+    esconderMensagem();
+
+    pokemons.forEach(function (pokemon) {
+      criarCarta(pokemon);
     });
-
-    const pokemons = await Promise.all(promessas);
-    container.innerHTML = '';
-
-    pokemons.forEach((p) => {
-      const nome = p.name.toUpperCase();
-      const idFormatado = String(p.id).padStart(3, '0');
-      const img =
-        p.sprites.other?.['official-artwork']?.front_default ||
-        p.sprites.front_default ||
-        '../img/logo.png';
-
-      const altura = (p.height / 10).toFixed(1);
-      const peso = (p.weight / 10).toFixed(1);
-
-      const statHp = p.stats.find((s) => s.stat.name === 'hp');
-      const hp = statHp ? statHp.base_stat : '--';
-
-      const badges = p.types
-        .map((t) => `<span class="badge type-${t.type.name}">${t.type.name.toUpperCase()}</span>`)
-        .join('');
-
-      container.innerHTML += `
-        <article class="tcg-card">
-          <div class="tcg-top-bar">
-            <span class="tcg-id">Nº #${idFormatado}</span>
-            <span class="tcg-hp">HP <strong>${hp}</strong></span>
-          </div>
-
-          <header class="tcg-title">
-            <h3>${nome}</h3>
-          </header>
-
-          <figure class="tcg-artwork">
-            <img src="${img}" alt="Arte oficial de ${nome}" loading="lazy">
-          </figure>
-
-          <div class="tcg-tipos">
-            ${badges}
-          </div>
-
-          <footer class="tcg-medidas">
-            <div>
-              <small>ALTURA</small>
-              <strong>${altura} m</strong>
-            </div>
-            <span class="sep-vertical"></span>
-            <div>
-              <small>PESO</small>
-              <strong>${peso} kg</strong>
-            </div>
-          </footer>
-        </article>
-      `;
-    });
-  } catch (err) {
-    console.error('Falha na PokéAPI:', err);
-    container.innerHTML = `
-      <div class="estado-box estado-erro" role="alert">
-        <h3>Não foi possível carregar as cartas</h3>
-        <p>Verifique sua conexão com a internet e tente novamente.</p>
-        <button class="btn-solido" onclick="carregarCardsPorTipo('${tipo}', '${idContainer}')">
-          Recarregar cartas
-        </button>
-      </div>
-    `;
+  } catch (erro) {
+    console.error("Falha na PokéAPI:", erro);
+    mostrarErro();
   }
+}
+
+function criarCarta(pokemon) {
+  const novaCarta = modeloCarta.content.cloneNode(true);
+  const carta = novaCarta.querySelector(".carta");
+
+  const imagemPokemon =
+    pokemon.sprites.other?.["official-artwork"]?.front_default ||
+    pokemon.sprites.front_default ||
+    "../img/logo.png";
+
+  const numero = String(pokemon.id).padStart(3, "0");
+  const altura = (pokemon.height / 10).toFixed(1).replace(".", ",");
+  const peso = (pokemon.weight / 10).toFixed(1).replace(".", ",");
+
+  carta.querySelector(".carta-nome").textContent = pokemon.name.toUpperCase();
+  carta.querySelector(".carta-hp .valor-hp").textContent = pegarStatus(pokemon, "hp");
+  carta.querySelector(".carta-imagem img").src = imagemPokemon;
+  carta.querySelector(".carta-imagem img").alt = "Arte oficial de " + pokemon.name;
+  carta.querySelector(".carta-faixa").textContent =
+    "Nº #" + numero + " · Altura: " + altura + " m · Peso: " + peso + " kg";
+  carta.querySelector(".carta-rodape").textContent = "PokéCards TCG · #" + numero;
+
+  const areaTipos = carta.querySelector(".carta-tipos");
+
+  pokemon.types.forEach(function (item) {
+    const nomeTipo = item.type.name;
+    const etiqueta = document.createElement("span");
+
+    etiqueta.classList.add("badge", "tipo", "tipo-" + nomeTipo);
+    etiqueta.textContent = TIPOS_PT[nomeTipo] || nomeTipo;
+    areaTipos.appendChild(etiqueta);
+  });
+
+  carta.querySelector(".valor-ataque").textContent = pegarStatus(pokemon, "attack");
+  carta.querySelector(".valor-defesa").textContent = pegarStatus(pokemon, "defense");
+
+  areaCartas.appendChild(novaCarta);
+}
+
+function pegarStatus(pokemon, nomeStatus) {
+  const statusEncontrado = pokemon.stats.find(function (item) {
+    return item.stat.name === nomeStatus;
+  });
+
+  return statusEncontrado ? statusEncontrado.base_stat : "-";
+}
+
+function mostrarCarregando() {
+  areaCartas.textContent = "";
+  mensagem.textContent = "";
+  mensagem.className = "estado-box carregando";
+  mensagem.style.display = "block";
+
+  const loader = document.createElement("div");
+  loader.className = "loader-quadrado";
+
+  const texto = document.createElement("p");
+  texto.innerHTML = "<strong>Carregando cartas...</strong>";
+
+  mensagem.appendChild(loader);
+  mensagem.appendChild(texto);
+}
+
+function mostrarErro() {
+  mensagem.textContent = "";
+  mensagem.className = "estado-box estado-erro";
+  mensagem.style.display = "block";
+
+  const titulo = document.createElement("h3");
+  titulo.textContent = "Não foi possível carregar as cartas";
+
+  const texto = document.createElement("p");
+  texto.textContent = "Verifique sua conexão com a internet e tente novamente.";
+
+  const botao = document.createElement("button");
+  botao.className = "btn-solido";
+  botao.textContent = "Tentar de novo";
+  botao.addEventListener("click", buscarPokemons);
+
+  mensagem.appendChild(titulo);
+  mensagem.appendChild(texto);
+  mensagem.appendChild(botao);
+}
+
+function esconderMensagem() {
+  mensagem.style.display = "none";
+  mensagem.textContent = "";
+}
+
+// Só executa nas páginas que possuem data-tipo (evita erro no index.html e equipe.html)
+if (tipoDaPagina && areaCartas && modeloCarta) {
+  buscarPokemons();
 }
