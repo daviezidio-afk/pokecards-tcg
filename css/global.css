@@ -455,6 +455,13 @@ main {
   color: var(--tinta);
 }
 
+.membro-papel,
+.membro-contribuicao {
+  color: var(--tinta-suave);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
 /* Rodapé Multi-colunas (Inspirado no Wireframe 1) */
 .footer-editorial {
   background-color: var(--papel-cinza);
@@ -560,7 +567,7 @@ main {
 /* Fundo com banner atrás de todo o cabeçalho */
 header {
   background-image: 
-    linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.78)),
+    linear-gradient(rgba(95, 112, 150, 0.72), rgba(102, 116, 150, 0.78)),
     url("../img/banner-header.jpg");
   background-size: cover;
   background-position: center 30%;
