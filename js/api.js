@@ -88,7 +88,30 @@ async function carregarCardsPorTipo(tipo, idContainer) {
   }
 }
 
-// 6. Executa automaticamente nas páginas elementais
+//botao para trocar os 6 pokemons altomaticamente
+async function carregarCardsPorTipo(tipo, idContainer) {
+  const container = document.getElementById(idContainer);
+  if (!container) return;
+
+  container.innerHTML = "";
+  exibirMensagem("carregando", `<div class="loader-quadrado"></div><p><strong>Carregando cartas...</strong></p>`);
+
+  try {
+    const { pokemon } = await (await fetch(`${URL_API}/type/${tipo}`)).json();
+    const detalhes = await Promise.all(
+      pokemon.sort(() => Math.random() - 0.5).slice(0, QUANTIDADE_CARTAS).map((i) => fetch(i.pokemon.url).then((r) => r.json()))
+    );
+
+    exibirMensagem();
+    container.innerHTML = detalhes.map(criarHtmlCardPokemon).join("");
+  } catch {
+    exibirMensagem("estado-erro", `<h3>Erro ao carregar</h3><button class="btn-solido" onclick="carregarCardsPorTipo('${tipo}', '${idContainer}')">Tentar de novo</button>`);
+  }
+}
+
+// 6. Inicia e cria o botão abaixo das cartas
 if (document.body.dataset.tipo) {
-  carregarCardsPorTipo(document.body.dataset.tipo, "cartas");
+  const tipo = document.body.dataset.tipo;
+  carregarCardsPorTipo(tipo, "cartas");
+  document.getElementById("cartas").insertAdjacentHTML("afterend", `<p style="text-align:center;margin-top:2rem"><button class="btn-solido" onclick="carregarCardsPorTipo('${tipo}', 'cartas')">Carregar outros 6</button></p>`);
 }
